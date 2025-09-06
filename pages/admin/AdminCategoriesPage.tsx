@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Category } from '../../types';
 import FeatherIcon from '../../components/admin/FeatherIcon';
 import { useAppContext } from '../../App';
@@ -23,10 +24,13 @@ const AdminCategoriesPage: React.FC = () => {
           <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 dark:text-dark-text-primary">Categories</h1>
           <p className="mt-1 text-gray-600 dark:text-dark-text-secondary">Manage your product categories.</p>
         </div>
-        <button className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-sm text-sm font-medium">
+        <Link 
+          to="/admin/categories/new"
+          className="flex items-center justify-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors shadow-sm text-sm font-medium"
+        >
           <FeatherIcon name="plus" className="w-5 h-5 mr-2" />
           Add Category
-        </button>
+        </Link>
       </div>
 
       <div className="bg-white dark:bg-dark-surface shadow-sm rounded-lg overflow-hidden">
@@ -37,7 +41,7 @@ const AdminCategoriesPage: React.FC = () => {
                 <th scope="col" className="px-6 py-3">Category Name</th>
                 <th scope="col" className="px-6 py-3">Slug</th>
                 <th scope="col" className="px-6 py-3 text-right">Product Count</th>
-                <th scope="col" className="px-6 py-3"><span className="sr-only">Actions</span></th>
+                <th scope="col" className="px-6 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -49,7 +53,7 @@ const AdminCategoriesPage: React.FC = () => {
                   <td className="px-6 py-4 font-mono text-xs">{category.slug}</td>
                    <td className="px-6 py-4 text-right">{getProductCount(category.id)}</td>
                   <td className="px-6 py-4 text-right whitespace-nowrap">
-                    <button className="font-medium text-blue-600 hover:underline mr-4">Edit</button>
+                    <Link to={`/admin/categories/edit/${category.id}`} className="font-medium text-blue-600 hover:underline mr-4">Edit</Link>
                     <button onClick={() => handleDelete(category.id)} className="font-medium text-red-600 hover:underline">Delete</button>
                   </td>
                 </tr>

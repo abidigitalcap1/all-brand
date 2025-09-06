@@ -23,6 +23,7 @@ import AdminPageEditor from './pages/admin/AdminPageEditor';
 import AdminMarketingPage from './pages/admin/AdminMarketingPage';
 import AdminUsersPage from './pages/admin/AdminUsersPage';
 import AdminCategoriesPage from './pages/admin/AdminCategoriesPage';
+import AdminCategoryEditorPage from './pages/admin/AdminCategoryEditorPage';
 import AdminNavigationPage from './pages/admin/AdminNavigationPage';
 import AdminProfilePage from './pages/admin/AdminProfilePage';
 import AdminSliderManagerPage from './pages/admin/AdminSliderManagerPage';
@@ -55,6 +56,8 @@ interface AppContextType {
   deleteProduct: (productId: number) => void;
   categories: Category[];
   deleteCategory: (categoryId: number) => void;
+  addCategory: (categoryData: { name: string; slug: string }) => void;
+  updateCategory: (updatedCategory: Category) => void;
   heroSlides: HeroSlide[];
   deleteSlide: (slideId: number) => void;
   pages: Page[];
@@ -130,6 +133,8 @@ const AppRoutes = () => {
                 <Route path="products/new" element={<AdminProductEditorPage />} />
                 <Route path="products/edit/:productId" element={<AdminProductEditorPage />} />
                 <Route path="categories" element={<AdminCategoriesPage />} />
+                <Route path="categories/new" element={<AdminCategoryEditorPage />} />
+                <Route path="categories/edit/:categoryId" element={<AdminCategoryEditorPage />} />
                 <Route path="orders" element={<AdminOrdersPage />} />
                 <Route path="customers" element={<AdminCustomersPage />} />
                 <Route path="analytics" element={<AdminAnalyticsPage />} />
@@ -215,6 +220,22 @@ const App: React.FC = () => {
     setCategories(prevCategories => prevCategories.filter(c => c.id !== categoryId));
   }, []);
 
+  const addCategory = useCallback((categoryData: { name: string; slug: string }) => {
+    setCategories(prevCategories => {
+        const newCategory: Category = {
+            id: Math.max(0, ...prevCategories.map(c => c.id)) + 1, // Generate new ID
+            ...categoryData
+        };
+        return [...prevCategories, newCategory];
+    });
+  }, []);
+
+  const updateCategory = useCallback((updatedCategory: Category) => {
+      setCategories(prevCategories => 
+          prevCategories.map(c => c.id === updatedCategory.id ? updatedCategory : c)
+      );
+  }, []);
+
   const deleteSlide = useCallback((slideId: number) => {
     setHeroSlides(prevSlides => prevSlides.filter(s => s.id !== slideId));
   }, []);
@@ -255,6 +276,8 @@ const App: React.FC = () => {
     deleteProduct,
     categories,
     deleteCategory,
+    addCategory,
+    updateCategory,
     heroSlides,
     deleteSlide,
     pages,
@@ -265,7 +288,7 @@ const App: React.FC = () => {
     deleteUser,
   }), [
     cart, addToCart, removeFromCart, updateQuantity, clearCart, cartTotal, itemCount, isAdmin, login, logout,
-    products, deleteProduct, categories, deleteCategory, heroSlides, deleteSlide, pages, deletePage,
+    products, deleteProduct, categories, deleteCategory, addCategory, updateCategory, heroSlides, deleteSlide, pages, deletePage,
     discounts, deleteDiscount, adminUsers, deleteUser
   ]);
   
